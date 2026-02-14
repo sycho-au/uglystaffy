@@ -1,0 +1,542 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>uglystaffy.com</title>
+
+  <style>
+    :root{
+      --bg:#07070a;
+      --fg:#f6f6fb;
+      --muted:#b8b8c7;
+      --card:#11111a;
+      --stroke:#2a2a3a;
+      --accent:#7cffc4;
+      --accent2:#a78bfa;
+      --danger:#ff5a7a;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1000px 600px at 50% -10%, #1a1a2b 0%, var(--bg) 55%);
+      color:var(--fg);
+      overflow-x:hidden;
+    }
+
+    a,button{font:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 80px}
+
+    header{
+      padding:22px 0 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      letter-spacing:.5px;
+      color:var(--muted);
+      user-select:none;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .pill strong{color:var(--fg); font-weight:700}
+
+    /* HERO / INTRO */
+    .hero{
+      margin-top:18px;
+      padding:28px 20px;
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(400px 160px at 15% 10%, rgba(124,255,196,.18), transparent 70%),
+        radial-gradient(360px 160px at 85% 30%, rgba(167,139,250,.18), transparent 70%);
+      pointer-events:none;
+      filter: blur(0px);
+    }
+    .hero-inner{position:relative; z-index:1}
+
+    .stage{
+      min-height:140px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-start;
+      justify-content:center;
+      padding:6px 0 8px;
+    }
+
+    .line{
+      font-weight:800;
+      font-size: clamp(28px, 4vw, 52px);
+      letter-spacing:-0.02em;
+      line-height:1.05;
+      margin:0;
+    }
+
+    .subline{
+      margin:0;
+      color:var(--muted);
+      font-size: clamp(14px, 1.6vw, 16px);
+    }
+
+    /* Paw wave */
+    .paw{
+      font-size: clamp(34px, 5vw, 60px);
+      transform-origin: 70% 70%;
+      display:inline-block;
+      opacity:0;
+    }
+    .paw.wave{
+      opacity:1;
+      animation: pawWave 900ms ease-in-out 3;
+    }
+    @keyframes pawWave{
+      0%{transform: rotate(0deg) translateY(0)}
+      25%{transform: rotate(-18deg) translateY(-2px)}
+      50%{transform: rotate(18deg) translateY(-2px)}
+      75%{transform: rotate(-12deg) translateY(0)}
+      100%{transform: rotate(0deg) translateY(0)}
+    }
+
+    /* Drip text effect */
+    .drip-wrap{
+      position:relative;
+      display:inline-block;
+    }
+
+    .drip-text{
+      display:inline-block;
+      opacity:0;
+      transform: translateY(-10px);
+      filter: blur(1px);
+      will-change: transform, opacity;
+    }
+    .drip-text.show{
+      animation: fadeIn 550ms ease forwards;
+    }
+    @keyframes fadeIn{
+      to{opacity:1; transform: translateY(0); filter: blur(0)}
+    }
+
+    /* Dripping strands under the text */
+    .drips{
+      position:absolute;
+      left:0; right:0;
+      top:100%;
+      height:70px;
+      pointer-events:none;
+      overflow:visible;
+      opacity:0;
+      transform: translateY(-6px);
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+    }
+    .drips.run{
+      opacity:1;
+      animation: dripsFall 1400ms cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    @keyframes dripsFall{
+      0%{transform: translateY(-8px); opacity:0}
+      15%{opacity:1}
+      100%{transform: translateY(28px); opacity:1}
+    }
+    .drip{
+      position:absolute;
+      top:0;
+      width:10px;
+      background: linear-gradient(180deg, rgba(255,90,122,.0), rgba(255,90,122,.75));
+      border-radius: 10px;
+      transform-origin: top;
+      animation: dripStretch 1400ms cubic-bezier(.15,.8,.15,1) forwards;
+      opacity:.9;
+    }
+    @keyframes dripStretch{
+      0%{height:0}
+      50%{height: var(--h)}
+      100%{height: calc(var(--h) + 18px)}
+    }
+
+    /* DOG GRID */
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:16px;
+    }
+    @media (max-width: 760px){
+      .grid{grid-template-columns: 1fr}
+    }
+    .card{
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .top{
+      padding:14px 14px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .name{
+      font-weight:800;
+      letter-spacing:-0.01em;
+      margin:0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .tag{
+      font-size:12px;
+      padding:4px 9px;
+      border-radius:999px;
+      border:1px solid var(--stroke);
+      color:var(--muted);
+      background:rgba(0,0,0,.12);
+    }
+    .imgbox{
+      position:relative;
+      width:100%;
+      aspect-ratio: 16 / 11;
+      background:#0c0c12;
+      border-top:1px solid var(--stroke);
+      border-bottom:1px solid var(--stroke);
+    }
+    .imgbox img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter: contrast(1.05) saturate(1.1);
+      transform: scale(1.01);
+    }
+
+    .actions{
+      padding:12px 14px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn{
+      cursor:pointer;
+      border-radius:12px;
+      border:1px solid var(--stroke);
+      padding:10px 12px;
+      background: rgba(255,255,255,.04);
+      color:var(--fg);
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .btn:hover{background: rgba(255,255,255,.07); border-color:#3a3a55}
+    .btn:active{transform: translateY(1px)}
+
+    .btn.primary{
+      border-color: rgba(124,255,196,.35);
+      background: rgba(124,255,196,.10);
+    }
+    .btn.primary:hover{background: rgba(124,255,196,.14)}
+
+    .hint{color:var(--muted); font-size:13px}
+
+    /* MODAL */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      padding:18px;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(6px);
+      z-index:50;
+    }
+    .modal.open{display:grid}
+    .modal-card{
+      width:min(720px, 100%);
+      border-radius:18px;
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      overflow:hidden;
+      box-shadow: 0 18px 70px rgba(0,0,0,.6);
+    }
+    .modal-head{
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid var(--stroke);
+      gap:10px;
+    }
+    .modal-head h2{
+      margin:0;
+      font-size:16px;
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .modal-body{
+      padding:18px 16px 16px;
+    }
+    .big{
+      margin:0 0 10px;
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight:900;
+      letter-spacing:-0.03em;
+    }
+    .big .pop{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .modal-foot{
+      padding:14px 16px;
+      border-top:1px solid var(--stroke);
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+    }
+
+    /* Footer / coming soon */
+    .coming{
+      margin-top:44px;
+      padding:26px 20px;
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:18px;
+      background: rgba(255,255,255,.02);
+    }
+    .coming h3{
+      margin:0 0 10px;
+      font-size:22px;
+      letter-spacing:-0.01em;
+    }
+    .wink{
+      font-size:42px;
+      display:inline-block;
+      margin-top:8px;
+      transform-origin:center;
+      animation: winky 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.35));
+    }
+    @keyframes winky{
+      0%, 100%{transform: translateY(0) scale(1)}
+      50%{transform: translateY(-3px) scale(1.03)}
+    }
+
+    /* Tiny fade utility */
+    .fade-in{
+      opacity:0;
+      transform: translateY(8px);
+      animation: fadeUp .6s ease forwards;
+    }
+    @keyframes fadeUp{
+      to{opacity:1; transform: translateY(0)}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="pill">Domain: <strong>uglystaffy.com</strong></span>
+        <span class="pill">v1</span>
+      </div>
+      <div class="pill">scroll for more ugliness ↓</div>
+    </header>
+
+    <section class="hero" aria-label="Intro">
+      <div class="hero-inner">
+        <div class="stage">
+          <p class="line" id="line1">Welcome</p>
+
+          <div class="line" style="display:flex;align-items:center;gap:14px">
+            <span class="paw" id="paw" aria-hidden="true">🐾</span>
+
+            <span class="drip-wrap">
+              <span class="drip-text" id="dripText">this is uglystaffy.com</span>
+              <span class="drips" id="drips" aria-hidden="true"></span>
+            </span>
+          </div>
+
+          <p class="subline" id="subline">Meet Thor and Juno. Click Inspect if you dare.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Dogs">
+      <article class="card fade-in" style="animation-delay:.05s">
+        <div class="top">
+          <p class="name">Thor <span class="tag">thor.jpg</span></p>
+          <span class="tag">staffy energy</span>
+        </div>
+
+        <div class="imgbox">
+          <img src="thor.jpg" alt="Thor the dog" loading="lazy" />
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" data-dog="thor">Inspect</button>
+          <span class="hint">Result: ???</span>
+        </div>
+      </article>
+
+      <article class="card fade-in" style="animation-delay:.12s">
+        <div class="top">
+          <p class="name">Juno <span class="tag">juno.jpg</span></p>
+          <span class="tag">goodest vibes</span>
+        </div>
+
+        <div class="imgbox">
+          <img src="juno.jpg" alt="Juno the dog" loading="lazy" />
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" data-dog="juno">Inspect</button>
+          <span class="hint">Result: ???</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="coming" id="comingSoon" aria-label="More coming soon">
+      <h3>more ugliness coming soon…</h3>
+      <div class="wink" aria-hidden="true">🐶😉</div>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">Inspection Result</h2>
+        <button class="btn" id="closeX" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="big" id="modalBig"><span class="pop">...</span></p>
+        <p class="subline" id="modalSmall"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="backBtn">Back to main page</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Intro sequence:
+    // 1) "Welcome" is already visible
+    // 2) after a beat, wave paw
+    // 3) then reveal dripping text
+    const paw = document.getElementById("paw");
+    const dripText = document.getElementById("dripText");
+    const drips = document.getElementById("drips");
+
+    function buildDrips() {
+      // Make a few random drip strands under the text
+      drips.innerHTML = "";
+      const count = 6;
+      for (let i = 0; i < count; i++) {
+        const d = document.createElement("span");
+        d.className = "drip";
+        const left = 5 + Math.random() * 90;     // %
+        const width = 6 + Math.random() * 10;    // px
+        const height = 18 + Math.random() * 44;  // px
+        d.style.left = left + "%";
+        d.style.width = width + "px";
+        d.style.setProperty("--h", height + "px");
+
+        // Give a slight timing offset
+        d.style.animationDelay = (Math.random() * 0.25) + "s";
+        drips.appendChild(d);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        paw.classList.add("wave");
+      }, 450);
+
+      setTimeout(() => {
+        dripText.classList.add("show");
+        buildDrips();
+        drips.classList.add("run");
+      }, 950);
+
+      // Rebuild drips once more for extra "drippy" feel
+      setTimeout(() => {
+        buildDrips();
+      }, 1400);
+    });
+
+    // Modal logic
+    const modal = document.getElementById("modal");
+    const modalBig = document.getElementById("modalBig");
+    const modalSmall = document.getElementById("modalSmall");
+    const backBtn = document.getElementById("backBtn");
+    const closeX = document.getElementById("closeX");
+
+    function openModal(dog) {
+      const isThor = dog === "thor";
+      modalBig.innerHTML = isThor
+        ? '<span class="pop">ugliest dog</span>'
+        : '<span class="pop">best dog</span>';
+
+      modalSmall.textContent = isThor
+        ? "Thor has been officially inspected. Verdict delivered."
+        : "Juno has been officially inspected. Verdict delivered.";
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-dog]").forEach(btn => {
+      btn.addEventListener("click", () => openModal(btn.dataset.dog));
+    });
+
+    backBtn.addEventListener("click", () => {
+      closeModal();
+      // Optionally give a little “back to main page” vibe:
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    closeX.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+  </script>
+</body>
+</html>
